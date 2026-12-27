@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的声明式表单与高危写前 Diff 审批底座：让非技术办公用户通过结构化表单与可视化变更摘要完成人工签核（HITL），杜绝静默覆盖或误删。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（表单渲染、Diff 对比与签核台账均在本地完成，零外联）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（表单字段定义与审批摘要会进入宿主 LLM 上下文，取决于宿主机模型端点）。
@@ -81,7 +81,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-hitl-form'
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
