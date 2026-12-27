@@ -1,5 +1,9 @@
 # dsh-hitl-form
 
+[![npm version](https://img.shields.io/npm/v/dsh-hitl-form?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hitl-form)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-hitl-form?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-hitl-form?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的声明式表单与高危写前 Diff 审批底座：让非技术办公用户通过结构化表单与可视化变更摘要完成人工签核（HITL），杜绝静默覆盖或误删。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-hitl-form'
 > 帮我把这份报销审批参数渲染成结构化确认表单，并对比修改前后的金额与抬头差异，等我签核通过再放行。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-hitl-form`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -73,7 +82,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-hitl-form'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
