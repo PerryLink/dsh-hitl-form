@@ -14,8 +14,8 @@ export async function apply(ctx: Context): Promise<void> {
     process.env.DSH_HITL_FORM_HOME ??
     path.join(process.env.DSH_HOME ?? process.cwd(), 'storages', 'dsh-hitl-form')
 
-  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
-  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
 
   const service = new HitlFormService(baseDir)
   const host = ctx as unknown as {
