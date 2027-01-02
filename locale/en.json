@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "HITL Form & Diff Signoff",
+    "description": "JSON Schema 2020-12 form rendering, pre-write diff preview, and SHA-256 auditable human signoff adapter for DSH.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

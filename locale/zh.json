@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "声明式表单与写前 Diff 审批",
+    "description": "面向 DSH 的 JSON Schema 表单渲染、高危写前 Diff 预览与 SHA-256 可审计人工签核底座。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

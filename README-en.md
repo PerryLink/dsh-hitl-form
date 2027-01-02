@@ -1,95 +1,53 @@
+<div align="center">
+
 # dsh-hitl-form
 
-[简体中文](README.md) | English
+**Human-in-the-Loop approval forms and pre-write diff signoff for DSH 0.4.x**
 
-> Human-in-the-loop structured form, diff preview, and cryptographic sign-off gate for DeepSeek Harness (`perrylink-hitl-form`).
+DSH 0.4.x · v0.1.2 · Plugin Local-Only · Zero-Config
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local-only audit ledger, zero outbound network calls
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-## Overview
+</div>
 
-`dsh-hitl-form` gives DeepSeek Harness workflows a standardized approval and sign-off checkpoint before high-impact actions execute (such as pushing documents, modifying financial records, or migrating local configs). It renders structured schemas, produces deterministic before/after diffs, and records tamper-evident sign-off receipts.
+`dsh-hitl-form` (Cordis ID: `perrylink-hitl-form`) adds a local human-in-the-loop (HITL) approval guardrail for high-risk agent actions. Before any write or external action executes, it renders structured parameter schemas into readable approval cards, previews field- and line-level diffs, and records human approve/reject decisions with payload SHA-256 hashes into a local JSON ledger that issues a one-time auditable signoff token.
 
-## Quick Start
+## Key Features
 
-Install the plugin in DeepSeek Harness:
+- **Readable Approval Forms**: Converts structured parameter schemas into clear form cards designed for non-technical reviewers.
+- **Pre-Write Diff Previews**: Generates field- and line-level before/after diffs so unintended overwrites are caught before execution.
+- **Auditable Local Signoff Ledger**: Persists human approve/reject decisions alongside the payload SHA-256 digest in a local JSON ledger and returns a one-time signoff token.
+- **Zero Native Dependencies**: Runs purely locally with zero external SaaS or network calls.
+
+## Tools Overview
+
+| Tool | Risk Level | Description |
+| --- | --- | --- |
+| `form_render_schema` | R0 Local Read-Only | Renders structured parameter schemas into readable approval form cards for non-technical users |
+| `form_preview_diff` | R0 Local Read-Only | Generates field- and line-level before/after diff previews prior to writes |
+| `form_record_signoff` | R1 Local Write | Records human approve/reject decisions with payload SHA-256 into a local JSON ledger and returns a one-time auditable signoff token |
+
+## Quick Install
+
+Requirements: DSH `>=0.4.0-rc.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1`.
 
 ```bash
-dsh plugin add dsh-hitl-form
+dsh plugin --profile <name> add dsh-hitl-form
 ```
-
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-hitl-form:
-    ledgerDir: ~/.dsh/hitl-ledger
-    requireReasonOnReject: true
-```
-
-**First prompt to try**:
-
-> Generate a confirmation diff for these 3 config changes and wait for my explicit sign-off token before applying anything.
-
-## Core Capabilities
-
-- **Schema-Driven Form Rendering**: Validates required fields, enums, and value bounds before presenting an approval request (`form_render_schema`).
-- **Deterministic Before/After Diffs**: Generates structured field-level and line-level change previews (`form_preview_diff`) with SHA-256 content hashes.
-- **Tamper-Evident Sign-Off Ledger**: Records approver decisions, timestamps, and diff hashes (`form_record_signoff`) so downstream plugins can verify consent.
-
-## How It Works
-
-1. A workflow defines an approval schema via `form_render_schema`.
-2. Before any mutating step runs, `form_preview_diff` computes an exact diff and digest between the current state and proposed state.
-3. The user reviews the diff and issues an explicit approval or rejection, logged via `form_record_signoff`.
-4. Downstream plugins verify the sign-off receipt matches the exact diff hash before writing.
-
-## Tools
-
-| Tool | Purpose | Side Effects |
-| --- | --- | --- |
-| `form_render_schema` | Validate and render a structured human-in-the-loop input or approval form | Read-only |
-| `form_preview_diff` | Compute a deterministic before/after diff and SHA-256 digest for review | Read-only |
-| `form_record_signoff` | Persist an approval/rejection decision bound to a specific diff digest | Appends to local sign-off ledger |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `ledgerDir` | `string` | `~/.dsh/hitl-ledger` | Directory for local append-only sign-off receipts |
-| `requireReasonOnReject` | `boolean` | `true` | Require an explicit rationale when rejecting a diff |
+This plugin is zero-config and works out of the box. No configuration keys, API tokens, or remote endpoints are required.
 
-## Security & Privacy Boundaries
+## Security & Data Boundaries
 
-- **Network Boundary**: 100% local execution; never transmits approval payloads externally.
-- **Anti-TOCTOU Binding**: Sign-off receipts bind to the exact SHA-256 hash of the previewed diff, preventing silent mutation between preview and execution.
-- **Non-Bypassable Gate**: `form_record_signoff` never auto-approves on behalf of the user.
+- **Execution Isolation**: `Plugin Local-Only` — the plugin makes zero external network or SaaS calls and stores the signoff ledger strictly on the local filesystem.
+- **End-to-End Data Boundary**: `Egress: Unknown (Host-Managed)` — model inference and host context egress are governed by the DSH host runtime.
+- **Governance Guardrails**: Model self-signoff is strictly forbidden. This plugin provides local HITL audit trails and does not replace enterprise IAM or OA approval systems.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**How do other plugins enforce a sign-off?**
-Downstream plugins such as `dsh-yuque-sync` and `dsh-desk-migrate` verify that a valid sign-off receipt exists for the exact plan hash before mutating files or remote docs.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Core governance companion for `dsh-yuque-sync`, `dsh-desk-migrate`, `dsh-pan-bridge`, and `dsh-esign-track`.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Market Listing (ZH): [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- Market Listing (EN): [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: [LICENSE](LICENSE)
