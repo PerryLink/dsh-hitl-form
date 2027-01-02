@@ -4,7 +4,7 @@
 
 **Formulários de aprovação Human-in-the-Loop e assinatura de diffs pré-gravação para DSH 0.4.x**
 
-DSH 0.4.x · v0.1.2 · Plugin Local-Only · Zero Configuração
+DSH 0.4.x · v0.1.3 · Plugin Local-Only · Zero Configuração
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · **Português** · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

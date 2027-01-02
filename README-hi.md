@@ -4,7 +4,7 @@
 
 **DSH 0.4.x के लिए Human-in-the-Loop अनुमोदन फ़ॉर्म और परिवर्तन Diff साइनऑफ़ प्लगइन**
 
-DSH 0.4.x · v0.1.2 · Plugin Local-Only · शून्य कॉन्फ़िगरेशन
+DSH 0.4.x · v0.1.3 · Plugin Local-Only · शून्य कॉन्फ़िगरेशन
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · **हिन्दी** · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
